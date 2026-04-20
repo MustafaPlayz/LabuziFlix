@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My List — LabuziFlix</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon-placeholder.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/notifications.css">
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/icon-placeholder.svg" alt="">
+    <span class="logo-labuzi">LABUZI</span><span class="logo-flix">FLIX</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"     data-page="home">Home</a></li>
+    <li><a href="browse.html"    data-page="browse">Movies</a></li>
+    <li><a href="browse.html?mode=tv">Series</a></li>
+    <li><a href="favorites.html" data-page="favs" class="active">My List</a></li>
+  </ul>
+    <div class="nav-right">
+    <button class="icon-btn" id="navSearchBtn" title="Search (Ctrl+K)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+    <!-- Notifications -->
+    <div class="notif-btn-wrap">
+      <button class="icon-btn" id="notifBtn" onclick="toggleNotifPanel()" title="Notifications">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-badge" id="notifBadge">0</span>
+      </button>
+    </div>
+    <button class="nav-signin-btn" id="navSignInBtn" onclick="openAuthModal('signin')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      <span>Sign In</span>
+    </button>
+    <div class="nav-user-menu" id="navUserMenu">
+      <div class="nav-avatar" onclick="toggleUserDropdown()">U</div>
+      <span class="nav-user-name" id="navUserName" onclick="toggleUserDropdown()">User</span>
+      <div class="user-dropdown" id="userDropdown">
+        <a class="ud-item" href="favorites.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          My List
+        </a>
+        <div class="ud-sep"></div>
+        <div class="ud-item danger" onclick="Auth.signOut();showToast('Signed out.')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="browse-hero" style="padding-bottom:0;">
+  <h1 class="browse-title">♥ My List</h1>
+  <p style="color:var(--txt2);font-size:14px;margin-bottom:24px;">Your saved movies and series.</p>
+</div>
+
+<!-- Continue Watching section -->
+<section class="section" id="cwSection" style="padding-top:0;">
+  <div class="section-header">
+    <h2 class="section-title">Continue Watching</h2>
+    <button class="view-all" onclick="clearCW()">Clear All</button>
+  </div>
+  <div class="row-wrap">
+    <button class="arrow-btn left">&#8249;</button>
+    <div class="scroll-row" id="cwRow"></div>
+    <button class="arrow-btn right">&#8250;</button>
+  </div>
+  <div id="cwEmpty" class="empty-msg" style="display:none;">Nothing in progress yet. Start watching something!</div>
+</section>
+
+<div style="padding:0 52px;margin-bottom:24px;">
+  <h2 class="section-title" style="margin-bottom:24px;">Saved</h2>
+  <div id="favGrid" class="browse-grid" style="padding:0;"></div>
+  <div id="favEmpty" class="empty-msg" style="display:none;">
+    No favorites yet. Hit ♡ on any movie or show to save it here.
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-logo"><span class="logo-labuzi">LABUZI</span><span class="logo-flix">FLIX</span></div>
+  <p class="footer-copy">© 2024 LabuziFlix</p>
+</footer>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg class="si" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off">
+      <button class="search-close" id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">Start typing to search…</p>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ── NOTIFICATIONS PANEL ─────────────────────────── -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <div>
+      <div class="notif-header-title">Notifications</div>
+      <div class="notif-header-sub">New episodes from your watchlist</div>
+    </div>
+    <button class="notif-mark-read" onclick="Notifs.markAllRead()">Mark all read</button>
+  </div>
+  <div class="notif-list">
+    <div class="notif-empty">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <p>No new episodes yet</p>
+      <span>We'll notify you when shows you're watching get new episodes</span>
+    </div>
+  </div>
+  <div class="notif-footer">Updates check automatically every 2 hours</div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal" id="authModal">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo"><span class="logo-labuzi">LABUZI</span><span class="logo-flix">FLIX</span></div>
+      <p class="auth-subtitle">Your personal streaming hub</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="signin" onclick="switchAuthTab('signin')">Sign In</button>
+      <button class="auth-tab" data-tab="signup" onclick="switchAuthTab('signup')">Create Account</button>
+    </div>
+    <div class="auth-body">
+      <div id="signinPanel">
+        <form id="siForm" onsubmit="handleSignIn(event)">
+          <button type="button" class="auth-google-btn" onclick="Auth.signInWithGoogle()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57C21.36 18.36 22.56 15.54 22.56 12.25z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+          <div class="auth-or"><span>or</span></div>
+          <div class="auth-field"><label class="auth-label" for="siEmail">Email</label><input class="auth-input" type="email" id="siEmail" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="auth-field"><label class="auth-label" for="siPass">Password</label><input class="auth-input" type="password" id="siPass" placeholder="••••••••" autocomplete="current-password"></div>
+          <span class="auth-error" id="signinErr"></span>
+          <button class="auth-submit" type="submit" id="signinBtn">Sign In</button>
+          <p class="auth-divider">No account? <a onclick="switchAuthTab('signup')">Create one</a></p>
+        </form>
+      </div>
+      <div id="signupPanel" style="display:none">
+        <form id="suForm" onsubmit="handleSignUp(event)">
+          <button type="button" class="auth-google-btn" onclick="Auth.signInWithGoogle()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57C21.36 18.36 22.56 15.54 22.56 12.25z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+          <div class="auth-or"><span>or</span></div>
+          <div class="auth-field"><label class="auth-label" for="suName">Display Name</label><input class="auth-input" type="text" id="suName" placeholder="Your name" autocomplete="name"></div>
+          <div class="auth-field"><label class="auth-label" for="suEmail">Email</label><input class="auth-input" type="email" id="suEmail" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="auth-field"><label class="auth-label" for="suPass">Password</label><input class="auth-input" type="password" id="suPass" placeholder="Min. 6 characters" autocomplete="new-password"></div>
+          <div class="auth-field"><label class="auth-label" for="suConfirm">Confirm Password</label><input class="auth-input" type="password" id="suConfirm" placeholder="Repeat password" autocomplete="new-password"></div>
+          <span class="auth-error" id="signupErr"></span>
+          <button class="auth-submit" type="submit" id="signupBtn">Create Account</button>
+          <p class="auth-divider">Have an account? <a onclick="switchAuthTab('signin')">Sign in</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initNavScroll();
+  initSearch();
+
+  // Continue Watching
+  const cwList = Store.getCW();
+  const cwRow  = document.getElementById('cwRow');
+  const cwEmp  = document.getElementById('cwEmpty');
+  if (!cwList.length) { cwRow.closest('.section').querySelector('.row-wrap').style.display='none'; cwEmp.style.display='block'; }
+  else {
+    cwRow.innerHTML = cwList.map(item => {
+      const sub = item.type === 'tv' && item.season ? `S${item.season}E${item.episode||1}` : item.year||'';
+      const prog = item.progress || 0;
+      return `
+        <div class="card card-cw" onclick="navigate('player.html?id=${item.id}&type=${item.type}')">
+          <div class="card-thumb">
+            <img src="${tmdb.img(item.backdrop || item.poster,'w500')}" alt="${escHtml(item.title)}" onerror="this.src='assets/no-image.svg'" loading="lazy">
+            <div class="card-hover-overlay"><div class="play-circle">▶</div></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${Math.round(prog*100)}%"></div></div>
+          </div>
+          <div class="card-info">
+            <div class="card-name">${escHtml(item.title)}</div>
+            <div class="card-year">${sub}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.querySelectorAll('.row-wrap').forEach(bindArrows);
+  }
+
+  // Favorites
+  const favs   = Store.getFavs();
+  const favGrid = document.getElementById('favGrid');
+  const favEmp  = document.getElementById('favEmpty');
+  if (!favs.length) { favEmp.style.display='block'; }
+  else { favGrid.innerHTML = favs.map(item => buildCard(item)).join(''); }
+});
+
+function clearCW() {
+  localStorage.removeItem('labuziflix_cw');
+  location.reload();
+}
+</script>
+</body>
+</html>

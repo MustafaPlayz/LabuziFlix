@@ -1,0 +1,335 @@
+/* =====================================================
+   LABUZIFLIX — Auth Styles (css/auth.css)
+   ===================================================== */
+
+/* ── Auth modal backdrop ───────────────────────────── */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10500;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.auth-modal.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Modal card ─────────────────────────────────────── */
+.auth-card {
+  background: #0f0f1e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.22s ease;
+}
+.auth-modal.open .auth-card {
+  transform: translateY(0) scale(1);
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.auth-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 32px 0;
+}
+.auth-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--txt);
+}
+.auth-logo span { color: var(--accent); }
+.auth-subtitle {
+  font-size: 13px;
+  color: var(--txt2);
+  margin-bottom: 8px;
+}
+
+/* ── Tabs ───────────────────────────────────────────── */
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  padding: 20px 32px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  background: none;
+  border: none;
+  color: var(--txt2);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.18s ease;
+}
+.auth-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.18s ease;
+}
+.auth-tab.active { color: var(--txt); }
+.auth-tab.active::after { transform: scaleX(1); }
+
+/* ── Form body ──────────────────────────────────────── */
+.auth-body { padding: 28px 32px 32px; }
+
+.auth-field {
+  margin-bottom: 16px;
+}
+.auth-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--txt2);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+.auth-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--txt);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+  outline: none;
+}
+.auth-input:focus {
+  border-color: var(--accent);
+  background: rgba(29, 110, 245, 0.05);
+}
+.auth-input.error { border-color: #f87171; }
+.auth-input::placeholder { color: var(--txt3); }
+
+/* ── Error message ──────────────────────────────────── */
+.auth-error {
+  font-size: 12.5px;
+  color: #f87171;
+  min-height: 18px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+/* ── Submit button ──────────────────────────────────── */
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+  margin-bottom: 14px;
+}
+.auth-submit:hover:not(:disabled) {
+  background: var(--accent-h);
+  transform: translateY(-1px);
+}
+.auth-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Divider ────────────────────────────────────────── */
+.auth-divider {
+  text-align: center;
+  font-size: 12px;
+  color: var(--txt3);
+}
+.auth-divider a {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── Nav Sign In button ─────────────────────────────── */
+.nav-signin-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.nav-signin-btn:hover { background: var(--accent-h); transform: translateY(-1px); }
+
+/* ── User menu (nav) ────────────────────────────────── */
+.nav-user-menu {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+.nav-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.18s ease;
+}
+.nav-avatar:hover { border-color: rgba(255,255,255,0.3); }
+.nav-user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--txt2);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ── Dropdown ───────────────────────────────────────── */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 190px;
+  background: #111120;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+  z-index: 1000;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.user-dropdown.open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.ud-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--txt2);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+}
+.ud-item:hover { background: rgba(255,255,255,0.06); color: var(--txt); }
+.ud-item.danger:hover { color: #f87171; }
+.ud-sep { height: 1px; background: rgba(255,255,255,0.07); margin: 4px 0; }
+
+/* ── Google Sign-In button ────────────────────────── */
+.auth-google-btn {
+  width: 100%;
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: var(--txt);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  margin-bottom: 16px;
+}
+.auth-google-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.auth-or::before,
+.auth-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.auth-or span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--txt3);
+}
+
+/* ── Mobile: hide username text, keep avatar ─────────── */
+@media (max-width: 640px) {
+  .nav-user-name {
+    display: none;
+  }
+  .nav-user-menu {
+    gap: 0;
+  }
+  /* Make avatar slightly larger so it's easy to tap */
+  .nav-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+  /* Dropdown opens full-width from the right on mobile */
+  .user-dropdown {
+    width: 200px;
+    right: 0;
+  }
+  /* Sign-in button: hide label text, show only icon on very small screens */
+  .nav-signin-btn span {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .nav-signin-btn {
+    padding: 7px 10px;
+  }
+}

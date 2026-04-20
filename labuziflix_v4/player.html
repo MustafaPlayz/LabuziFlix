@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabuziFlix — Loading…</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon-placeholder.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/notifications.css">
+  <style>
+    /* ══════════════════════════════════════════════════════
+       DETAIL HERO v2 — Apple TV+ / Image-2 style
+    ══════════════════════════════════════════════════════ */
+    .dhv2 {
+      position: relative;
+      min-height: 62vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: var(--nav-h);
+      overflow: hidden;
+    }
+    .dhv2-bg { position: absolute; inset: 0; }
+    .dhv2-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 20%;
+    }
+    .dhv2-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top,  var(--bg) 0%, rgba(8,8,15,0.88) 38%, rgba(8,8,15,0.25) 70%, transparent 100%),
+        linear-gradient(to right, rgba(8,8,15,0.65) 0%, rgba(8,8,15,0.15) 55%, transparent 100%);
+    }
+    .dhv2-content {
+      position: relative; z-index: 1;
+      padding: 0 56px 52px;
+      max-width: 720px;
+    }
+    .dhv2-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 5.8vw, 82px);
+      line-height: 1; letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      text-shadow: 0 3px 24px rgba(0,0,0,0.7);
+    }
+    .dhv2-meta {
+      display: flex; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+    }
+    .dhc { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; }
+    .dhc-gold  { color: var(--gold); font-weight: 700; font-size: 14px; }
+    .dhc-sep   { color: var(--txt3); font-size: 10px; }
+    .dhc-meta  { padding: 3px 11px; border-radius: 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); color: var(--txt2); }
+    .dhc-green { padding: 3px 11px; border-radius: 20px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.28); color: #4ade80; display: none; }
+    .dhv2-genres { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dhv2-genre-pill { padding: 3px 11px; border-radius: 4px; background: rgba(200,16,46,0.13); border: 1px solid rgba(200,16,46,0.3); color: var(--accent); font-size: 12px; font-weight: 500; }
+    .dhv2-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .dhv2-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: var(--r); font-family: 'Outfit', sans-serif; font-size: 14.5px; font-weight: 600; transition: all var(--ease); cursor: pointer; }
+    .dhv2-btn-play { padding: 11px 28px; background: var(--txt); color: #06060e; border: none; }
+    .dhv2-btn-play:hover { background: rgba(240,240,248,0.88); transform: translateY(-1px); }
+    .dhv2-btn-sec { padding: 10px 20px; background: rgba(255,255,255,0.13); color: var(--txt); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); }
+    .dhv2-btn-sec:hover { background: rgba(255,255,255,0.2); }
+    .dhv2-btn-icon { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3); color: var(--txt); font-size: 17px; padding: 0; }
+    .dhv2-btn-icon:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.5); }
+    .dhv2-btn-icon.fav-active { background: rgba(200,16,46,0.25); border-color: var(--accent); color: var(--accent); }
+    .dhv2-overview { font-size: 14px; line-height: 1.75; color: rgba(240,240,248,0.78); max-width: 580px; margin-bottom: 6px; }
+    .dhv2-tagline  { font-size: 13px; color: var(--txt2); font-style: italic; }
+
+    /* ══════════════════════════════════════════════════════
+       EPISODES SECTION — Image-3 style
+    ══════════════════════════════════════════════════════ */
+    .eps-section { padding: 36px 56px 48px; border-top: 1px solid var(--border); }
+    .eps-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .eps-hdr-left { display: flex; align-items: center; gap: 12px; }
+    .eps-hdr-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; }
+    .eps-icon-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--rs); background: var(--card); border: 1px solid var(--border); color: var(--txt2); font-size: 14px; transition: all var(--ease); }
+    .eps-icon-btn:hover { color: var(--txt); border-color: rgba(255,255,255,0.2); }
+    .season-select { padding: 8px 34px 8px 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--rs); color: var(--txt); font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 500; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b8a' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; transition: border-color var(--ease); }
+    .season-select:hover { border-color: rgba(255,255,255,0.22); }
+    .season-select:focus { outline: none; border-color: var(--accent); }
+    .season-select option { background: #111120; }
+    #epList { display: flex; flex-direction: column; }
+    .ep-row { display: flex; align-items: flex-start; gap: 18px; padding: 18px 12px; border-bottom: 1px solid var(--border); cursor: pointer; border-radius: var(--rs); transition: background var(--ease); position: relative; }
+    .ep-row:hover { background: var(--card); }
+    .ep-row.active { background: rgba(200,16,46,0.07); }
+    .ep-row.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); border-radius: 2px 0 0 2px; }
+    .ep-row-num { font-size: 17px; font-weight: 500; color: var(--txt2); min-width: 30px; flex-shrink: 0; padding-top: 34px; text-align: center; }
+    .ep-row.active .ep-row-num { color: var(--accent); }
+    .ep-row-thumb { flex-shrink: 0; width: 150px; aspect-ratio: 16/9; border-radius: var(--rs); overflow: hidden; background: var(--bg2); position: relative; }
+    .ep-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ep-row-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.45); color: #fff; font-size: 22px; opacity: 0; transition: opacity var(--ease); }
+    .ep-row:hover .ep-row-play { opacity: 1; }
+    .ep-row-info { flex: 1; min-width: 0; }
+    .ep-row-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .ep-row-date  { font-size: 12px; color: var(--txt2); margin-bottom: 8px; }
+    .ep-row-desc  { font-size: 13px; color: var(--txt2); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ep-row-right { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 2px; }
+    .ep-row-dur   { font-size: 13px; color: var(--txt2); white-space: nowrap; }
+    .ep-row-dl    { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--txt3); color: var(--txt3); font-size: 13px; opacity: 0.5; cursor: default; }
+
+    /* ══════════════════════════════════════════════════════
+       CAST & RECS
+    ══════════════════════════════════════════════════════ */
+    .detail-section { padding: 0 56px 48px; }
+    .detail-section-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; margin-bottom: 18px; }
+
+    /* ══════════════════════════════════════════════════════
+       PLAYER OVERLAY — Image-4 style fullscreen modal
+    ══════════════════════════════════════════════════════ */
+    .pov { position: fixed; inset: 0; z-index: 9500; background: #000; display: flex; flex-direction: column; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .pov.hidden { opacity: 0; pointer-events: none; transform: translateY(16px); }
+
+    .pov-topbar { flex-shrink: 0; height: 54px; display: flex; align-items: center; padding: 0 12px 0 8px; background: rgba(0,0,0,0.78); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.07); gap: 10px; z-index: 2; }
+    .pov-back { display: flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: var(--rs); background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12); color: var(--txt); font-size: 13px; font-weight: 500; font-family: 'Outfit', sans-serif; cursor: pointer; flex-shrink: 0; transition: background var(--ease); }
+    .pov-back:hover { background: rgba(255,255,255,0.16); }
+    .pov-title { flex: 1; text-align: center; font-size: 14px; font-weight: 600; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
+    .pov-topbar-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .pov-tb-btn { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: var(--rs); background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12); color: var(--txt); font-size: 13px; font-weight: 500; font-family: 'Outfit', sans-serif; cursor: pointer; transition: all var(--ease); }
+    .pov-tb-btn:hover { background: rgba(255,255,255,0.16); }
+    .pov-tb-btn.ep-active { background: rgba(200,16,46,0.25); border-color: rgba(200,16,46,0.45); }
+    .pov-tb-btn:disabled { opacity: 0.28; pointer-events: none; }
+    .pov-tb-btn.next-ep-highlight { background: var(--accent); border-color: var(--accent); animation: pulseBtn 1.5s ease infinite; }
+    @keyframes pulseBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(200,16,46,0.4); } 50% { box-shadow: 0 0 0 6px rgba(200,16,46,0); } }
+
+    .pov-player-wrap { flex: 1; position: relative; overflow: hidden; display: flex; background: #000; }
+    .pov-frame { flex: 1; border: none; width: 100%; height: 100%; display: block; }
+
+    /* server bar styles now in css/style.css */
+
+    /* Episodes panel */
+    .pov-ep-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 340px; background: rgba(5,5,11,0.97); backdrop-filter: blur(24px); border-left: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.4,0,0.2,1); z-index: 5; }
+    .pov-ep-panel.open { transform: translateX(0); }
+    .pov-ep-panel-hdr { flex-shrink: 0; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(5,5,11,0.97); }
+    .pov-ep-panel-ttl { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1px; }
+    .panel-season-sel { padding: 5px 28px 5px 10px; background: var(--card); border: 1px solid var(--border); border-radius: var(--rs); color: var(--txt); font-family: 'Outfit', sans-serif; font-size: 12px; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236b6b8a' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
+    .panel-season-sel option { background: #111120; }
+    .panel-season-sel:focus { outline: none; border-color: var(--accent); }
+    .pov-ep-list { flex: 1; overflow-y: auto; }
+    .pov-ep-item { display: flex; align-items: center; gap: 11px; padding: 11px 16px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.04); transition: background var(--ease); position: relative; }
+    .pov-ep-item:hover { background: rgba(255,255,255,0.05); }
+    .pov-ep-item.active { background: rgba(200,16,46,0.1); }
+    .pov-ep-item.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+    .pov-ep-thumb { flex-shrink: 0; width: 88px; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; background: var(--bg2); }
+    .pov-ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pov-ep-info { flex: 1; min-width: 0; }
+    .pov-ep-num   { font-size: 10.5px; color: var(--accent); font-weight: 700; margin-bottom: 3px; letter-spacing: 0.5px; }
+    .pov-ep-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pov-ep-dur   { font-size: 11px; color: var(--txt2); margin-top: 2px; }
+
+    /* Loading overlay */
+    .loading-overlay { position: fixed; inset: 0; z-index: 10000; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px; transition: opacity 0.4s ease; }
+    .loading-overlay.hidden { opacity: 0; pointer-events: none; }
+    .loading-spinner { width: 44px; height: 44px; border: 3px solid var(--card); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { color: var(--txt2); font-size: 14px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .dhv2-content, .eps-section, .detail-section { padding-left: 24px; padding-right: 24px; }
+      .eps-section { padding-top: 28px; padding-bottom: 40px; }
+    }
+    @media (max-width: 768px) {
+      .dhv2 { min-height: 55vh; }
+      .dhv2-title { font-size: 38px; }
+      .dhv2-content { padding-left: 20px; padding-right: 20px; padding-bottom: 36px; }
+      .ep-row-thumb { width: 110px; }
+      .pov-ep-panel { width: 280px; }
+      .pov-title { font-size: 12px; }
+      .pov-tb-btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LOADING OVERLAY ─────────────────────────── -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="nav-logo" style="margin-bottom:8px">
+    <img src="assets/icon-placeholder.svg" width="40" alt="">
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px"><span class="logo-labuzi">LABUZI</span><span class="logo-flix">FLIX</span></span>
+  </div>
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Loading content…</div>
+</div>
+
+<!-- ── NAV ────────────────────────────────────── -->
+<nav class="nav scrolled" id="mainNav">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/icon-placeholder.svg" alt="">LABUZI<span>FLIX</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"  data-page="home">Home</a></li>
+    <li><a href="browse.html" data-page="browse">Movies</a></li>
+    <li><a href="browse.html?mode=tv">Series</a></li>
+    <li><a href="favorites.html">My List</a></li>
+  </ul>
+    <div class="nav-right">
+    <button class="icon-btn" id="navSearchBtn" title="Search (Ctrl+K)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+    <!-- Notifications -->
+    <div class="notif-btn-wrap">
+      <button class="icon-btn" id="notifBtn" onclick="toggleNotifPanel()" title="Notifications">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-badge" id="notifBadge">0</span>
+      </button>
+    </div>
+    <button class="nav-signin-btn" id="navSignInBtn" onclick="openAuthModal('signin')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      <span>Sign In</span>
+    </button>
+    <div class="nav-user-menu" id="navUserMenu">
+      <div class="nav-avatar" onclick="toggleUserDropdown()">U</div>
+      <span class="nav-user-name" id="navUserName" onclick="toggleUserDropdown()">User</span>
+      <div class="user-dropdown" id="userDropdown">
+        <a class="ud-item" href="favorites.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          My List
+        </a>
+        <div class="ud-sep"></div>
+        <div class="ud-item danger" onclick="Auth.signOut();showToast('Signed out.')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     DETAIL HERO (Apple TV+ style)
+════════════════════════════════════════ -->
+<div class="dhv2">
+  <div class="dhv2-bg">
+    <img id="detailBg" src="assets/no-image.svg" alt="">
+  </div>
+  <div class="dhv2-content">
+    <h1 class="dhv2-title" id="detailTitle">Loading…</h1>
+    <div class="dhv2-meta">
+      <span class="dhc dhc-gold" id="detailRating">★ —</span>
+      <span class="dhc dhc-sep">·</span>
+      <span class="dhc dhc-meta" id="detailYear">—</span>
+      <span class="dhc dhc-meta" id="detailRuntime"></span>
+      <span class="dhc dhc-green" id="detailContentRating"></span>
+      <div class="dhv2-genres" id="detailGenres"></div>
+    </div>
+    <div class="dhv2-actions">
+      <button class="dhv2-btn dhv2-btn-play" id="playBtn" onclick="handlePlayBtn()">
+        <svg width="13" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Play
+      </button>
+      <button class="dhv2-btn dhv2-btn-sec" id="resumeBtn" onclick="handleResumeBtn(this)" style="display:none">
+        <svg width="13" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Resume
+      </button>
+      <button class="dhv2-btn dhv2-btn-sec" id="trailerBtn" onclick="openTrailer()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        Trailer
+      </button>
+      <button class="dhv2-btn dhv2-btn-icon" id="favBtn" onclick="toggleFav()" title="Add to My List">+</button>
+      <button class="dhv2-btn dhv2-btn-icon" title="Copy link" onclick="navigator.clipboard.writeText(location.href);showToast('Link copied!')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      </button>
+    </div>
+    <p class="dhv2-overview" id="detailOverview"></p>
+    <p class="dhv2-tagline"  id="detailTagline"></p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     EPISODES (TV only, Image-3 style)
+════════════════════════════════════════ -->
+<section class="eps-section" id="episodesSection" style="display:none">
+  <div class="eps-hdr">
+    <div class="eps-hdr-left">
+      <h2 class="eps-hdr-title">Episodes</h2>
+      <button class="eps-icon-btn" title="List view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </button>
+    </div>
+    <select class="season-select" id="seasonSelect" onchange="loadSeason(+this.value)"></select>
+  </div>
+  <div id="epList">
+    <div style="padding:40px;text-align:center;color:var(--txt2)">Loading episodes…</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CAST
+════════════════════════════════════════ -->
+<section class="detail-section" id="castSection" style="display:none">
+  <h2 class="detail-section-title">Cast</h2>
+  <div class="row-wrap">
+    <button class="arrow-btn left">&#8249;</button>
+    <div class="scroll-row" id="castRow"></div>
+    <button class="arrow-btn right">&#8250;</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     MORE LIKE THIS
+════════════════════════════════════════ -->
+<section class="detail-section" id="recsSection" style="display:none">
+  <h2 class="detail-section-title">More Like This</h2>
+  <div class="row-wrap">
+    <button class="arrow-btn left">&#8249;</button>
+    <div class="scroll-row" id="recsRow"></div>
+    <button class="arrow-btn right">&#8250;</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-logo"><span class="logo-labuzi">LABUZI</span><span class="logo-flix">FLIX</span></div>
+  <p class="footer-copy">© 2025 LabuziFlix · For educational use only</p>
+  <p class="footer-api">Data by TMDB · Streams via VidSrc &amp; others</p>
+</footer>
+
+<!-- ── SEARCH OVERLAY ─────────────────────────── -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg class="si" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search movies, series…" autocomplete="off">
+      <button class="search-close" id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">Start typing to search…</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PLAYER OVERLAY (Image-4 fullscreen style)
+════════════════════════════════════════ -->
+<div id="playerOverlay" class="pov hidden">
+
+  <!-- Top bar -->
+  <div class="pov-topbar">
+    <button class="pov-back" onclick="closePlayer()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </button>
+    <span class="pov-title" id="povTitle"></span>
+    <div class="pov-topbar-right">
+      <button class="pov-tb-btn" id="prevEpBtn" onclick="navigateEpisode(-1)" style="display:none">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Prev</span>
+      </button>
+      <button class="pov-tb-btn" id="nextEpBtn" onclick="navigateEpisode(1)" style="display:none">
+        <span>Next</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="pov-tb-btn" id="epsToggleBtn" onclick="toggleEpPanel()" style="display:none">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Episodes</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Video + side panel -->
+  <div class="pov-player-wrap">
+    <!-- Popup blocker shield: transparent overlay that eats the first click
+         (embed players use it to open popups), then removes itself -->
+    <div class="iframe-click-shield" id="iframeShield" onclick="this.remove()"></div>
+    <iframe id="playerFrame" class="pov-frame"
+      allowfullscreen="true"
+      webkitallowfullscreen="true"
+      mozallowfullscreen="true"
+      allow="autoplay; encrypted-media; fullscreen *; picture-in-picture; web-share"
+      referrerpolicy="origin">
+    </iframe>
+    <!-- Episodes side panel -->
+    <div class="pov-ep-panel" id="epPanel">
+      <div class="pov-ep-panel-hdr">
+        <span class="pov-ep-panel-ttl">Episodes</span>
+        <select class="panel-season-sel" id="panelSeasonSelect" onchange="loadPanelSeason(+this.value)"></select>
+      </div>
+      <div class="pov-ep-list" id="epPanelList">
+        <div style="padding:20px;text-align:center;color:var(--txt2);font-size:13px">Loading…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Server dropdown bar — populated by buildServerBar() in player.js -->
+  <div class="server-bar" id="serverBar"></div>
+
+</div>
+
+
+
+<!-- ── NOTIFICATIONS PANEL ─────────────────────────── -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <div>
+      <div class="notif-header-title">Notifications</div>
+      <div class="notif-header-sub">New episodes from your watchlist</div>
+    </div>
+    <button class="notif-mark-read" onclick="Notifs.markAllRead()">Mark all read</button>
+  </div>
+  <div class="notif-list">
+    <div class="notif-empty">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <p>No new episodes yet</p>
+      <span>We'll notify you when shows you're watching get new episodes</span>
+    </div>
+  </div>
+  <div class="notif-footer">Updates check automatically every 2 hours</div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal" id="authModal">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo"><span class="logo-labuzi">LABUZI</span><span class="logo-flix">FLIX</span></div>
+      <p class="auth-subtitle">Your personal streaming hub</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="signin" onclick="switchAuthTab('signin')">Sign In</button>
+      <button class="auth-tab" data-tab="signup" onclick="switchAuthTab('signup')">Create Account</button>
+    </div>
+    <div class="auth-body">
+      <div id="signinPanel">
+        <form id="siForm" onsubmit="handleSignIn(event)">
+          <button type="button" class="auth-google-btn" onclick="Auth.signInWithGoogle()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57C21.36 18.36 22.56 15.54 22.56 12.25z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+          <div class="auth-or"><span>or</span></div>
+          <div class="auth-field"><label class="auth-label" for="siEmail">Email</label><input class="auth-input" type="email" id="siEmail" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="auth-field"><label class="auth-label" for="siPass">Password</label><input class="auth-input" type="password" id="siPass" placeholder="••••••••" autocomplete="current-password"></div>
+          <span class="auth-error" id="signinErr"></span>
+          <button class="auth-submit" type="submit" id="signinBtn">Sign In</button>
+          <p class="auth-divider">No account? <a onclick="switchAuthTab('signup')">Create one</a></p>
+        </form>
+      </div>
+      <div id="signupPanel" style="display:none">
+        <form id="suForm" onsubmit="handleSignUp(event)">
+          <button type="button" class="auth-google-btn" onclick="Auth.signInWithGoogle()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57C21.36 18.36 22.56 15.54 22.56 12.25z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+          <div class="auth-or"><span>or</span></div>
+          <div class="auth-field"><label class="auth-label" for="suName">Display Name</label><input class="auth-input" type="text" id="suName" placeholder="Your name" autocomplete="name"></div>
+          <div class="auth-field"><label class="auth-label" for="suEmail">Email</label><input class="auth-input" type="email" id="suEmail" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="auth-field"><label class="auth-label" for="suPass">Password</label><input class="auth-input" type="password" id="suPass" placeholder="Min. 6 characters" autocomplete="new-password"></div>
+          <div class="auth-field"><label class="auth-label" for="suConfirm">Confirm Password</label><input class="auth-input" type="password" id="suConfirm" placeholder="Repeat password" autocomplete="new-password"></div>
+          <span class="auth-error" id="signupErr"></span>
+          <button class="auth-submit" type="submit" id="signupBtn">Create Account</button>
+          <p class="auth-divider">Have an account? <a onclick="switchAuthTab('signin')">Sign in</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/player.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const check = setInterval(() => {
+      const t = document.getElementById('detailTitle');
+      if (t && t.textContent !== 'Loading…') {
+        clearInterval(check);
+        setTimeout(() => document.getElementById('loadingOverlay').classList.add('hidden'), 300);
+      }
+    }, 200);
+    setTimeout(() => document.getElementById('loadingOverlay').classList.add('hidden'), 6000);
+  });
+</script>
+</body>
+</html>
